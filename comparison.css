@@ -1,0 +1,76 @@
+.results {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: clamp(36px, 8vw, 130px);
+}
+
+.compare {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  justify-self: end;
+}
+
+/* Each half of the 1536 × 1024 source has the same 3:4 ratio as the frame. */
+.compare-image {
+  background-image: url('images/results-rear-pair.jpg');
+  background-size: 200% 100%;
+}
+
+.comparison-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.comparison-controls .outline-button {
+  border-color: #8b907b;
+}
+
+.result-book {
+  color: var(--gold);
+}
+
+.comparison-demo {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #292e25e8;
+  color: #f4eddd;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.compare-label {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.compare-instruction {
+  bottom: 18px;
+  font-size: 11px;
+  background: #ece5d6eb;
+}
+
+@media (max-width: 760px) {
+  .results {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 580px) {
+  .results {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .compare {
+    justify-self: center;
+  }
+}
