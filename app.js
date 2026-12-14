@@ -30,7 +30,7 @@ form.addEventListener('submit', event => {
   const selection = Object.fromEntries(new FormData(form));
   try {
     localStorage.setItem('takt-visit-preference', JSON.stringify(selection));
-    status.textContent = `${selection.name}, выбор сохранён на этом устройстве. ${selection.service}, ${selection.master.toLowerCase() === 'любой мастер' ? 'любой мастер' : 'мастер ' + selection.master}, ${new Date(selection.date + 'T12:00:00').toLocaleDateString('ru-RU')}. Визит ещё не подтверждён.`;
+    status.textContent = `${selection.name}, выбор сохранён на этом устройстве. ${selection.service}, ${selection.master.toLowerCase() === 'любой мастер' ? 'любой мастер' : 'мастер ' + selection.master}, ${new Date(selection.date + 'T12:00:00').toLocaleDateString('ru-RU')}. Для записи свяжитесь со студией.`;
   } catch {
     status.textContent = 'Браузер запретил сохранение. Ваш выбор остаётся в форме до закрытия страницы.';
   }
@@ -65,27 +65,18 @@ document.querySelectorAll('[data-comparison-position]').forEach(button => {
   });
 });
 
-const reviewExamples = [
-  {
-    category: 'Первый визит',
-    quote: '«Перед сеансом мы обсудили мои пожелания. Мастер объясняла, что будет делать, и спрашивала об ощущениях. Мне было комфортно».',
-  },
-  {
-    category: 'Знакомство с мастером',
-    quote: '«Было важно выбрать своего специалиста. На первом визите получилось задать все вопросы и спокойно познакомиться с процедурой».',
-  },
-  {
-    category: 'Атмосфера студии',
-    quote: '«Понравились тёплый свет и уютный кабинет. Получилось выделить время для себя и провести этот час без спешки».',
-  },
+const visitSteps = [
+  { category: 'Знакомство', quote: 'Расскажите мастеру о своих пожеланиях и ограничениях. Вместе выберите зоны для массажа и продолжительность сеанса.' },
+  { category: 'Во время массажа', quote: 'Скажите мастеру, насколько вам комфортно. Если захочется уменьшить интенсивность или сделать паузу, просто попросите об этом.' },
+  { category: 'После сеанса', quote: 'Поделитесь ощущениями и задайте вопросы. Если планируете продолжить, обсудите с мастером график следующих визитов.' }
 ];
 let currentReview = 0;
 const reviewButtons = document.querySelectorAll('[data-review]');
 
 function showReview(index) {
   currentReview = index;
-  document.querySelector('#review-category').textContent = reviewExamples[index].category;
-  document.querySelector('#review-quote').textContent = reviewExamples[index].quote;
+  document.querySelector('#review-category').textContent = visitSteps[index].category;
+  document.querySelector('#review-quote').textContent = visitSteps[index].quote;
   reviewButtons.forEach(button => {
     button.setAttribute('aria-pressed', String(Number(button.dataset.review) === index));
   });
@@ -95,5 +86,6 @@ reviewButtons.forEach(button => {
   button.addEventListener('click', () => showReview(Number(button.dataset.review)));
 });
 document.querySelector('#next-review').addEventListener('click', () => {
-  showReview((currentReview + 1) % reviewExamples.length);
+  showReview((currentReview + 1) % visitSteps.length);
 });
+

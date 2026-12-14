@@ -219,3 +219,18 @@ dialog .studio-address { margin-top: 12px; }
   .review-panel { padding: 20px 15px; }
   .comparison-controls .outline-button { padding-inline: 14px; }
 }
+
+#contacts { display:grid; grid-template-columns: 2fr 3fr; align-items:center; gap:36px; background:var(--paper); color:var(--ink); border-radius:16px; overflow:hidden; }
+.location-copy { padding:36px 0 36px clamp(24px,3vw,60px); }
+.location-copy .eyebrow {color:var(--accent-dark)}
+.location-copy h2 {font-size:clamp(26px,2.4vw,36px); letter-spacing:-.8px}
+.location-copy .studio-address {color:var(--ink); margin:10px 0 24px; font-size:18px}
+#contacts iframe {width:100%;height:345px;display:block;border:0}
+.hero-foot {text-decoration:none}
+@media(max-width:850px){
+  #contacts {grid-template-columns:1fr;gap:0}
+  .location-copy {padding:26px 20px}
+  #contacts iframe {height:305px}
+  .footer-top {gap:12px}
+  .footer-top>.studio-address {display:none}
+}
