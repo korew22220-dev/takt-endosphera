@@ -168,3 +168,54 @@ dialog .studio-address { margin-top: 12px; }
 @media (max-width: 580px) {
   .hero-foot { font-size: 11px; letter-spacing: 0; padding: 7px 9px; }
 }
+
+/* Phone typography and flexible spacing */
+@media (max-width: 580px) {
+  body { font-size: 16px; }
+  .logo small, footer .logo small { font-size: 12px; letter-spacing: .6px; }
+  .menu-toggle, .header nav, footer nav, .button, .closing .button,
+  .outline-button, .person-info .outline-button, input, select {
+    font-size: 16px;
+  }
+  .button, .outline-button, .person-info .outline-button, .closing .button {
+    min-height: 48px; font-weight: 600; padding: 11px 20px; line-height: 1.4;
+  }
+  .hero { height: auto; min-height: 730px; max-height: none; }
+  .hero-copy { padding: 119px 6% 103px; }
+  .hero-shade { background: linear-gradient(90deg,#22271cba,#22271c38),linear-gradient(0deg,#333d2e,#333d2e12 88%); }
+  .hero-copy .eyebrow, .eyebrow { font-size: 13px; letter-spacing: 1.15px; font-weight: 600; }
+  .hero-desc { max-width: 360px; margin: 20px 0; font-size: 17px; line-height: 1.55; color: white; }
+  .hero-points { font-size: 16px; gap: 12px; margin-bottom: 26px; line-height: 1.45; color: white; }
+  .hero-points li { gap: 10px; }
+  .hero-foot { font-size: 14px; bottom: 23px; max-width: calc(88% - 32px); text-align: center; }
+  .service-intro > p:not(.eyebrow), .section-head > p, .person-info p,
+  .results-copy > p:not(.eyebrow), .reviews-intro > p:not(.eyebrow),
+  .faq-title > p:not(.eyebrow), .faq-list details p, .closing p:not(.eyebrow),
+  .dialog-intro, .form-status, .studio-address, .benefits h3 {
+    font-size: 16px; line-height: 1.55;
+  }
+  .price-note, .demo-note, .result-disclosure, .comparison-demo, .compare-instruction,
+  .compare-label, .review-example, .review-note, .footer-note, .form-note,
+  .person-role, .service-tag { font-size: 14px; line-height: 1.5; }
+  .card-copy > span { font-size: 19px; font-weight: 600; flex-wrap: wrap; }
+  .card-copy i, .review-category, form label { font-size: 15px; font-weight: 500; }
+  .service-card::after { background: linear-gradient(0deg,#171a12fa,#171a1299 37%,transparent 74%); }
+  .benefits { gap: 24px 12px; }
+  .person { display: block; }
+  .portrait { height: clamp(280px,85vw,400px); }
+  .portrait img { object-position: center 28%; }
+  .person-info { padding: 22px; }
+  .person-info h3 { margin-top: 6px; }
+  .person-info p { margin: 10px 0 18px; }
+  .faq-list summary, .review-panel blockquote { font-size: 18px; line-height: 1.5; font-weight: 500; }
+  footer nav { gap: 12px 20px; flex-wrap: wrap; }
+  .footer-top { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .form-row, form label { min-width: 0; }
+}
+@media (max-width: 360px) {
+  .hero-foot { max-width: 88%; }
+  .scroll-hint { display: none; }
+  .benefits h3 { font-size: 15px; }
+  .review-panel { padding: 20px 15px; }
+  .comparison-controls .outline-button { padding-inline: 14px; }
+}
