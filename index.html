@@ -8,11 +8,54 @@ footer .logo{font-size:18px}
 @media(max-width:1150px){.header nav{gap:12px;font-size:12px}.header .nav-book{padding-inline:15px}}
 @media(max-width:760px){.studio-brand{font-size:14px;gap:5px}.studio-brand .brand-symbol{font-size:30px}}
 @media(max-width:380px){.studio-brand .brand-symbol{display:none}.header .menu-toggle{padding-inline:10px}}
+
+.header,.hero{background:var(--paper);color:var(--ink)}
+.header{position:relative;height:88px}
+.studio-brand{font-size:18px;font-weight:600;letter-spacing:-.5px}
+.studio-brand .studio-phone{padding:5px 0 0;font-weight:500;letter-spacing:0}
+.hero{display:grid;grid-template-columns:55% 45%;height:auto;min-height:0;max-height:none;align-items:center}
+.hero-photo{position:static;z-index:auto;filter:none;height:clamp(460px,44vw,720px);object-fit:cover;object-position:52% center}
+.hero-copy{padding:44px 12%;animation:none}
+.hero-copy h1{font-size:clamp(38px,3.55vw,72px);line-height:1.16;font-weight:400;letter-spacing:-.048em}
+.hero-copy p{margin:10px 0 20px;font-size:17px}
+.session-price{display:flex;align-items:center;justify-content:space-between;font-size:17px;border-top:1px solid #c9bfae;padding:12px 0 23px}
+.session-price strong{font-size:31px;letter-spacing:-1px;font-weight:500;line-height:1.3}
+.hero .button{width:100%;min-height:56px;font-size:16px;font-weight:600;justify-content:center;padding:12px;background:#ff9149}
+.hero .button:hover{background:#ffaf70}
+@media(max-width:1050px){
+.header .nav-book{display:none}
+.header nav{gap:12px;font-size:12px}
+.hero-copy{padding:32px 8%}
+}
+@media(max-width:760px){
+.header{padding:0 5.64%}
+.header nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);box-shadow:0 10px 16px #2222;padding:12px 6%;font-size:16px}
+.header nav.open{display:flex;flex-direction:column;gap:0}
+.header nav a{min-height:44px}
+.header .menu-toggle{display:flex;align-items:center;gap:11px;background:none;border:0;padding:0;min-height:44px;font-size:14px}
+.menu-toggle:after{content:"";width:23px;height:10px;border-block:1.5px solid}
+.studio-brand{font-size:clamp(14px,4.62vw,18px)}
+.hero{display:block}
+.hero-photo{height:clamp(265px,min(114vw,54.4svh),540px);object-position:51.6% center}
+.hero-copy{padding:26px 5.64% 38px}
+.hero-copy h1{font-size:clamp(27px,8.97vw,46px)}
+.hero-copy p{font-size:16px;margin:6px 0 18px}
+.session-price{padding:14px 0 17px}
+}
+@media(max-width:360px){.header .menu-toggle{gap:6px;font-size:13px}.menu-toggle:after{width:17px}}
 </style></head>
 <body><a class="skip" href="#services">Перейти к услугам</a>
-<header class="header"><div class="studio-brand"><span class="brand-symbol" aria-hidden="true">❋</span><div><a href="#home">Территория нового тела</a><a class="studio-phone" href="tel:+79184000202">8 (918) 400-02-02</a></div></div><nav aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#approach">Наш подход</a><a href="#team">Мастера</a><a href="#results">Результаты</a><a href="#contacts">Контакты</a></nav><button class="nav-book" data-book>Выбрать сеанс</button><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">Меню</button></header>
+<header class="header"><div class="studio-brand"><div><a href="#home">Территория нового тела</a><a class="studio-phone" href="tel:+79184000202">8 (918) 400-02-02</a></div></div><nav aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#approach">Наш подход</a><a href="#team">Мастера</a><a href="#results">Результаты</a><a href="#contacts">Контакты</a></nav><button class="nav-book" data-book>Выбрать сеанс</button><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">Меню</button></header>
 <main>
-<section class="hero" id="home" data-enter><img class="hero-photo" src="images/treatment-thigh-adjusted.jpg" alt="Мастер проводит аппаратный массаж бедра" fetchpriority="high" width="1536" height="1024"><div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">Массаж и забота о теле</p><h1>Массаж эндосфера <br>с вниманием к вам</h1><p class="hero-desc">Массаж эндосфера в студии «Территория нового тела». <br>Познакомьтесь с процедурой и своим мастером.</p><ul class="hero-points"><li><span aria-hidden="true">✧</span>Индивидуальный выбор сеанса</li><li><span aria-hidden="true">♡</span>Внимание к вашим ощущениям</li><li><span aria-hidden="true">◌</span>Два мастера на ваш выбор</li></ul><button class="button" data-book>Выбрать сеанс</button></div><a class="scroll-hint" href="#services" aria-label="Перейти к услугам"><span></span></a></section>
+<section class="hero" id="home">
+  <img class="hero-photo" src="images/treatment-thigh-adjusted.jpg" alt="Мастер проводит аппаратный массаж бедра" fetchpriority="high" width="1752" height="897">
+  <div class="hero-copy">
+    <h1>Массаж эндосфера</h1>
+    <p>Сеанс для всего тела</p>
+    <div class="session-price"><span>60 минут</span><strong>3 500 ₽</strong></div>
+    <button class="button" data-book data-service="Эндосфера тела">Записаться на массаж</button>
+  </div>
+</section>
 <section class="services section" id="services"><div class="service-intro"><p class="eyebrow">Процедуры</p><h2>Наши услуги</h2><p>Начните с одного сеанса. <br>Выберите подходящий формат <br>вместе с мастером.</p><a class="outline-button" href="#team">Выбрать мастера</a></div><div class="service-cards"><button class="service-card" data-book data-service="Эндосфера тела"><img src="images/hero.jpg" alt="Аппликатор эндосферы" loading="lazy" width="1536" height="1024"><span class="service-tag" >60 минут</span><span class="card-copy"><strong>Эндосфера <br>тела</strong><span >3 500 ₽ <i>Выбрать сеанс</i></span></span></button><button class="service-card" data-book data-service="Локальный массаж"><img src="images/treatment.jpg" alt="Массажная процедура" loading="lazy" width="1536" height="1024"><span class="service-tag" >30 минут</span><span class="card-copy"><strong>Локальный <br>массаж</strong><span >2 200 ₽ <i>Выбрать сеанс</i></span></span></button><button class="service-card" data-book data-service="Курс из 6 сеансов"><img src="images/studio.jpg" alt="Кабинет для процедур" loading="lazy" width="1536" height="1024"><span class="service-tag" >6 × 60 минут</span><span class="card-copy"><strong>Курс <br>эндосферы</strong><span >18 900 ₽ <i>Выбрать курс</i></span></span></button></div></section>
 <section class="approach section" id="approach"><img class="approach-photo" src="images/still-life.jpg" alt="Полотенца, массажные камни и тёплый свет свечи" loading="lazy" width="1536" height="1024"><div class="approach-content"><h2>Внимание к каждой детали</h2><div class="benefits"><article><span aria-hidden="true">✧</span><h3>Знакомство <br>перед сеансом</h3></article><article><span aria-hidden="true">❋</span><h3>Выбор зоны <br>и формата</h3></article><article><span aria-hidden="true">♡</span><h3>Обратная связь <br>во время массажа</h3></article><article><span aria-hidden="true">◷</span><h3>Время <br>для себя</h3></article></div></div></section>
 <section class="team section" id="team"><div class="section-head"><div><p class="eyebrow">Личное знакомство</p><h2>Ваши мастера</h2></div><p>Выберите, с кем начать <br>знакомство с процедурой.</p></div><div class="team-grid"><article class="person"><div class="portrait"><img src="images/anna-portrait.jpg" alt="Портрет Анны" loading="lazy" width="724" height="1086" style="object-position:50% 9%;filter:none"></div><div class="person-info"><span class="person-role">Мастер аппаратного массажа</span><h3>Анна</h3><p>Обсудите ваши пожелания и выберите зоны для первого сеанса.</p><button class="outline-button" data-book data-master="Анна">Выбрать мастера</button></div></article><article class="person"><div class="portrait"><img src="images/maxim-portrait.jpg" alt="Портрет Максима" loading="lazy" width="724" height="1086" style="object-position:50% 9%;filter:none"></div><div class="person-info"><span class="person-role">Мастер аппаратного массажа</span><h3>Максим</h3><p>Познакомьтесь с процедурой и обсудите дальнейший план визитов.</p><button class="outline-button" data-book data-master="Максим">Выбрать мастера</button></div></article></div></section>
@@ -65,13 +108,13 @@ footer .logo{font-size:18px}
 </section>
 <section class="questions section"><div class="faq-title"><p class="eyebrow">Перед первым визитом</p><h2>О сеансе</h2><p>Ответы на вопросы, <br>с которых можно начать.</p></div><div class="faq-list"><details><summary>Как выбрать процедуру?</summary><p>Обсудите со специалистом ваши пожелания и ограничения перед сеансом. Вместе можно выбрать зоны и формат визита.</p></details><details><summary>Можно ли выбрать мастера?</summary><p>Да. Нажмите «Выбрать мастера» в карточке Анны или Максима. Имя появится в форме предварительного выбора.</p></details><details><summary>Нужно ли сразу покупать курс?</summary><p>Можно начать с одного сеанса, познакомиться с процедурой и затем обсудить дальнейшие визиты со специалистом.</p></details><details><summary>Как сохранить выбор?</summary><p>Выберите услугу, мастера и дату, затем нажмите «Сохранить выбор». Данные останутся в вашем браузере. Чтобы договориться о времени, свяжитесь со студией.</p></details></div></section>
 <section class="closing" id="studio"><img src="images/still-life.jpg" alt="Спа-композиция с тёплым светом" loading="lazy" width="1536" height="1024"><div><p class="eyebrow">Студия «Территория нового тела»</p><h2>Подарите себе <br>час заботы о теле</h2><p>Начните со знакомства с мастером.</p></div><button class="button" data-book>Выбрать сеанс</button></section>
-</main><footer><div class="footer-top"><a class="logo" href="#home"><span class="brand-symbol" aria-hidden="true">❋</span><span>Территория нового тела<small>студия массажа</small></span></a><nav aria-label="Навигация внизу страницы"><a href="#services">Услуги</a><a href="#team">Мастера</a><a href="#results">Результаты</a></nav><a class="studio-address" href="#contacts">Контакты ↓</a></div>
+</main><footer><div class="footer-top"><a class="logo" href="#home"><span class="brand-symbol" aria-hidden="true">❋</span><span>Территория нового тела<small>студия массажа</small></span></a><nav aria-label="Навигация внизу страницы"><a href="#services">Услуги</a><a href="#team">Мастера</a><a href="#results">Результаты</a></nav><a class="studio-address" href="#contacts">Контакты</a></div>
 <section id="contacts" aria-labelledby="location-title">
   <div class="location-copy">
     <p class="eyebrow">Как нас найти</p>
     <h2 id="location-title">Сочи, ул. Роз, 6/6а</h2>
     <address class="studio-address">3-й этаж, офис 3<br><a class="studio-phone" href="tel:+79184000202">8 (918) 400-02-02</a></address>
-    <a class="button" href="https://yandex.ru/maps/?rtext=~43.586463%2C39.719065&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут ↗︎</a>
+    <a class="button" href="https://yandex.ru/maps/?rtext=~43.586463%2C39.719065&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
   </div>
   <iframe title="Студия «Территория нового тела» на карте Сочи, улица Роз, 6/6а" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=39.719065%2C43.586463&amp;z=18&amp;pt=39.719065%2C43.586463%2Cpm2rdm" allowfullscreen></iframe>
 </section></footer>
